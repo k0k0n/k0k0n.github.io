@@ -1,7 +1,7 @@
 {
   "name": "RoadPartner — Planer Tras i Feedback",
   "short_name": "RoadPartner",
-  "description": "Planer tras dziennych z nawigacją Google Maps/Waze, bazą hoteli i modułem Feedback.",
+  "description": "Planer tras dziennych z nawigacją Google Maps/Waze i modułem Feedback.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -27,5 +27,6 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
-  ]
+  ],
+  "id": "/roadpartner/"
 }

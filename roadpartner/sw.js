@@ -1,9 +1,10 @@
-const CACHE_NAME = 'road-buddy-pwa-v1.6.0';
+const CACHE_NAME = 'road-buddy-pwa-v1.7.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './version.json',
+  './install-ui.js',
   './icon.svg',
   './icon-192.png',
   './icon-512.png'

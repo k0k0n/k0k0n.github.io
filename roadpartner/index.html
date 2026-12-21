@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     /* ==========================================================================
-       ROADPARTNER v1.6.0 — DESIGN SYSTEM UI
+       ROADPARTNER v1.7.0 — DESIGN SYSTEM UI
        • Wielowarstwowy półprzezroczysty interfejs z miękkim rozmyciem i cieniem
        • Uproszczony moduł Plan: Start GPS -> 1. Punkty -> 2. Przelicz (parametry w Ustawieniach)
        • Nowoczesne przełączniki i suwaki kapsułowe z dynamicznym wypełnieniem
@@ -1079,7 +1079,7 @@
         </svg>
       </span>
       <span class="brand-name">RoadPartner</span>
-      <span class="brand-ver">v1.6.0</span>
+      <span class="brand-ver">v1.7.0</span>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -1314,6 +1314,12 @@
         </details>
       </div>
 
+      <div class="card" id="pwaInstallCard">
+        <div class="step-head" style="margin-bottom:6px;"><div class="step-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Zainstaluj na telefonie lub laptopie</span></div><span class="badge" id="pwaInstallBadge"></span></div>
+        <button type="button" class="btn btn-primary btn-block" id="btnInstallApp" style="display:none !important;margin-bottom:7px;">Zainstaluj aplikację</button>
+        <div class="muted" id="pwaInstallHelp" style="line-height:1.45;"></div>
+      </div>
+
       <div class="card">
         <div class="step-head" style="margin-bottom:6px;">
           <div class="step-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Bezpieczeństwo i tryb offline</span></div>
@@ -1331,7 +1337,7 @@
       <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;">
         <div style="min-width:0;">
           <div class="row-flex" style="gap:6px;flex-wrap:wrap;">
-            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.6.0</span>
+            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.7.0</span>
             <span class="badge badge-ok" id="settingsVerBadge">Aktualna</span>
           </div>
           <div class="muted" id="settingsUpdSub">Offline-first • Dane i Feedback lokalnie</div>
@@ -1415,6 +1421,26 @@
               <button type="button" class="btn btn-sm btn-primary" id="btnStepPickMap"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Klikaj na mapie</span></button>
               <button type="button" class="btn btn-sm" id="btnAddNearest4">+ 4 najbliższe</button>
             </div>
+
+            <details id="weekPlanBox" style="margin-top:8px;">
+              <summary class="ui-lbl" style="font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 0;">Zaplanuj mi tydzień</summary>
+              <div class="muted" style="margin:5px 0 7px;line-height:1.4;">Dobierze jak najwięcej punktów w limicie godzin, przy jak najkrótszej jeździe. Punkty dodane ręcznie zostają na trasie.</div>
+              <div class="grid-2" style="margin-bottom:7px;">
+                <div>
+                  <label class="flbl" for="selWeekDays">Ile dni</label>
+                  <select id="selWeekDays" data-picker-title="Ile dni w terenie">
+                    <option value="1">1 dzień</option><option value="2">2 dni</option><option value="3">3 dni</option><option value="4">4 dni</option><option value="5" selected>5 dni</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="flbl" for="selSkipWeeks">Pomiń odwiedzone</label>
+                  <select id="selSkipWeeks" data-picker-title="Pomiń punkty odwiedzone w ostatnich tygodniach">
+                    <option value="0">Nie pomijaj</option><option value="2">Ostatnie 2 tyg.</option><option value="4" selected>Ostatnie 4 tyg.</option><option value="8">Ostatnie 8 tyg.</option><option value="12">Ostatnie 12 tyg.</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary btn-block" id="btnPlanWeek">Zaplanuj</button>
+            </details>
 
             <button type="button" class="worth-pill-btn" id="btnOpenWorthVisiting" style="display:none;">
               <span class="ui-lbl"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Warto odwiedzić</span></span>
@@ -1642,7 +1668,7 @@
         <button type="button" class="circle-close-btn" id="btnUpdModalClose" aria-label="Zamknij">×</button>
       </div>
       <div class="row-flex" style="margin-bottom:6px;flex-wrap:wrap;">
-        <span class="badge badge-ruby" id="updModalBadge">v1.6.0 → v1.6.0</span>
+        <span class="badge badge-ruby" id="updModalBadge">v1.7.0 → v1.7.0</span>
         <span class="muted" id="updModalDate"></span>
       </div>
       <div class="muted" style="font-size:12px;">Twoja baza punktów (.json), notatki Feedback i zapisane hotele pozostaną bezpieczne.</div>
@@ -1692,11 +1718,12 @@
   <div class="toast" id="toast"></div>
 
   <script src="./vendor/leaflet.js"></script>
+  <script src="./install-ui.js"></script>
   <script>
     (function () {
       'use strict';
 
-      var APP_VERSION = '1.6.0';
+      var APP_VERSION = '1.7.0';
       function paintRangeFill(el) {
         if (!el || el.type !== 'range') return;
         var min = parseFloat(el.min); if (isNaN(min)) min = 0;
@@ -1801,6 +1828,9 @@
 
         // Hotels (używane tylko przy włączonym "Nocleg w trasie")
         overnightTrips: false,
+        weekDays: 5,
+        skipWeeks: 4,
+        visitLog: {},
         hotelThresholdKm: 200,
         hotelSearchAnchor: 'end',
         hotels: {},
@@ -2167,6 +2197,9 @@
             useTrafficModel: state.useTrafficModel,
             strictOffline: !!state.strictOffline,
             overnightTrips: !!state.overnightTrips,
+            weekDays: state.weekDays,
+            skipWeeks: state.skipWeeks,
+            visitLog: state.visitLog || {},
             hotelThresholdKm: state.hotelThresholdKm,
             hotelSearchAnchor: state.hotelSearchAnchor,
             suggestScope: state.suggestScope,
@@ -3714,6 +3747,173 @@
         else showToast('Wszystkie punkty z tego sektora są już na trasie.', '');
       }
 
+      function setStopVisited(stop, on) {
+        stop.visited = on;
+        if (!state.visitLog) state.visitLog = {};
+        if (on) state.visitLog[stop.storeId] = Date.now();
+        else delete state.visitLog[stop.storeId];
+      }
+
+      /* Dobiera punkty na zadaną liczbę dni: najpierw jak najwięcej punktów w limicie godzin, potem jak najmniej jazdy.
+         cands: [{ store, visitMin, must }]. Zwraca { days: [[indeks...]], drive } */
+      function selectStopsForDays(cands, sp, nDays, budgetMs) {
+        var n = cands.length, H = n, maxMin = Math.max(240, (Number(state.maxDayHours) || 8) * 60);
+        var t0 = parseTimeToMin(state.startTime), wM = getWeatherMult(), back = !!state.returnToStart;
+        var pts = cands.map(function (c) { return c.store; }).concat([sp]);
+        var base = pts.map(function (a) { return pts.map(function (b) { return a === b ? 0 : getLeg(a, b).baseMin; }); });
+        var mult = new Float64Array(1440);
+        for (var m = 0; m < 1440; m++) mult[m] = wM * estimateTrafficFactor(m).mult;
+        var drv = 0;
+        function total(g) {
+          var t = t0, prev = H, leg; drv = 0;
+          for (var i = 0; i < g.length; i++) {
+            leg = Math.max(1, Math.round(base[prev][g[i]] * mult[t % 1440]));
+            drv += leg; t += leg + cands[g[i]].visitMin; prev = g[i];
+          }
+          if (back && g.length) { leg = Math.max(1, Math.round(base[prev][H] * mult[t % 1440])); drv += leg; t += leg; }
+          return t - t0;
+        }
+        function drive(g) { total(g); return drv; }
+        function ins(g, q, x) { return g.slice(0, q).concat([x], g.slice(q)); }
+        var seed = 11;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        function fill(days, used, noise) {
+          var pool = [];
+          for (var x = 0; x < n; x++) if (!used[x]) pool.push(x);
+          var ds = days.map(drive), memo = {};
+          function best(x, d) {
+            var k = d * 1000 + x;
+            if (memo[k] !== undefined) return memo[k];
+            var r = null, lim = maxMin - cands[x].visitMin;
+            if (lim > 0) for (var q = 0; q <= days[d].length; q++) {
+              var g = ins(days[d], q, x);
+              if (total(g) <= maxMin && (!r || drv - ds[d] < r.c)) r = { c: drv - ds[d], g: g };
+            }
+            return (memo[k] = r);
+          }
+          while (pool.length) {
+            var pick = null, pickV = 1e18, pickI = -1, pickD = -1;
+            for (var i = 0; i < pool.length; i++) for (var d = 0; d < days.length; d++) {
+              var b = best(pool[i], d);
+              if (!b) continue;
+              var v = (b.c + cands[pool[i]].visitMin * 0.5) * (1 + noise * rnd()) - (cands[pool[i]].must ? 1e6 : 0);
+              if (v < pickV) { pickV = v; pick = b; pickI = i; pickD = d; }
+            }
+            if (!pick) break;
+            used[pool[pickI]] = 1; pool.splice(pickI, 1);
+            days[pickD] = pick.g; ds[pickD] = drive(pick.g);
+            for (var k2 in memo) if (Math.floor(k2 / 1000) === pickD) delete memo[k2];
+          }
+        }
+        function polish(days, used) {
+          var again = true, guard = 0;
+          while (again && guard++ < 30) {
+            again = false;
+            for (var a = 0; a < days.length; a++) for (var i = 0; i < days[a].length; i++) {
+              var x = days[a][i], rest = days[a].filter(function (_, k) { return k !== i; }), da = drive(days[a]), dr = drive(rest), g, j, q, b;
+              for (j = i + 1; j < days[a].length; j++) {
+                g = days[a].slice(0, i).concat(days[a].slice(i, j + 1).reverse(), days[a].slice(j + 1));
+                if (total(g) <= maxMin && drv < da) { days[a] = g; da = drv; again = true; }
+              }
+              if (days[a][i] !== x) continue;
+              var mv = null, mvG = 0;
+              for (b = 0; b < days.length; b++) {
+                var db = b === a ? dr : drive(days[b]), tgt = b === a ? rest : days[b];
+                for (q = 0; q <= tgt.length; q++) {
+                  g = ins(tgt, q, x);
+                  if (total(g) <= maxMin && da - dr - (drv - db) > mvG) { mvG = da - dr - (drv - db); mv = { b: b, g: g }; }
+                }
+              }
+              if (mv) { if (mv.b !== a) days[a] = rest; days[mv.b] = mv.g; again = true; continue; }
+              if (!cands[x].must) {
+                var sw = null, swD = da;
+                for (var y = 0; y < n; y++) if (!used[y]) {
+                  g = days[a].slice(); g[i] = y;
+                  if (total(g) <= maxMin && drv < swD) { swD = drv; sw = { y: y, g: g }; }
+                }
+                if (sw) { used[x] = 0; used[sw.y] = 1; days[a] = sw.g; again = true; }
+              }
+            }
+          }
+        }
+        function score(days) {
+          var c = 0, d = 0;
+          days.forEach(function (g) { d += drive(g); g.forEach(function (x) { c += cands[x].must ? 1000 : 1; }); });
+          return { c: c, d: d };
+        }
+        var tEnd = Date.now() + (budgetMs || 1500), best = null, bestS = null;
+        for (var r = 0; r === 0 || (r < 400 && Date.now() < tEnd); r++) {
+          var days = [], used = new Uint8Array(n);
+          if (best && r % 4) {
+            days = best.map(function (g) { return g.slice(); });
+            var a1 = Math.floor(rnd() * nDays), a2 = r % 4 === 1 ? a1 : Math.floor(rnd() * nDays);
+            days[a1] = []; days[a2] = [];
+            if (r % 4 === 3) days = days.map(function (g) { return g.filter(function () { return rnd() > 0.35; }); });
+            days.forEach(function (g) { g.forEach(function (x) { used[x] = 1; }); });
+          } else for (var z = 0; z < nDays; z++) days.push([]);
+          fill(days, used, r ? 0.5 : 0);
+          polish(days, used);
+          fill(days, used, 0);
+          var sc = score(days);
+          if (!bestS || sc.c > bestS.c || (sc.c === bestS.c && sc.d < bestS.d)) { best = days; bestS = sc; }
+        }
+        return { days: best.filter(function (g) { return g.length; }), drive: bestS.d };
+      }
+
+      async function planWeek() {
+        var sp = getEffectiveStart(), btn = document.getElementById('btnPlanWeek');
+        if (!sp) { showToast('Najpierw ustaw punkt startu.', 'warn'); return; }
+        if (state.overnightTrips) { showToast('Planer tygodnia liczy codzienne powroty. Wyłącz „Nocleg w trasie” w Ustawieniach.', 'warn'); return; }
+        var nDays = Math.min(5, Math.max(1, Number(state.weekDays) || 5)), log = state.visitLog || {};
+        var since = Date.now() - (Number(state.skipWeeks) || 0) * 7 * 86400000, skipped = 0, inRoute = {};
+        var cands = state.stops.filter(function (st) { return !st.auto && !st.visited && storeById[st.storeId]; }).map(function (st) {
+          inRoute[st.storeId] = true;
+          return { store: storeById[st.storeId], visitMin: Number(st.visitMin) || state.defaultVisitMin, must: true, ref: st };
+        });
+        var near = getVisibleStores().filter(function (s) {
+          if (s.isPlanned || inRoute[s.id]) return false;
+          if (Number(state.skipWeeks) > 0 && log[s.id] > since) { skipped++; return false; }
+          return true;
+        }).map(function (s) { return { s: s, d: haversineKm(sp.lat, sp.lon, s.lat, s.lon) }; });
+        near.sort(function (a, b) { return a.d - b.d; });
+        near.slice(0, 160).forEach(function (x) { cands.push({ store: x.s, visitMin: state.defaultVisitMin, must: false }); });
+        if (!cands.length) { showToast(skipped ? 'Wszystkie punkty były niedawno odwiedzone. Zmień „Pomiń odwiedzone”.' : 'Brak punktów do zaplanowania.', 'warn'); return; }
+        btn.disabled = true; btn.textContent = 'Dobieram punkty...';
+        try {
+          await new Promise(function (r) { setTimeout(r, 40); });
+          var res = selectStopsForDays(cands, sp, nDays, 1500), picked = {};
+          res.days.forEach(function (g) { g.forEach(function (x) { picked[x] = true; }); });
+          function toStops() {
+            var out = [];
+            res.days.forEach(function (g, gi) {
+              g.forEach(function (x) {
+                var st = cands[x].ref || { storeId: cands[x].store.id, visitMin: cands[x].visitMin, visited: false, auto: true };
+                st.day = gi + 1; out.push(st);
+              });
+            });
+            return out;
+          }
+          var late = cands.filter(function (c, x) { return c.must && !picked[x]; });
+          state.stops = toStops();
+          if (!state.strictOffline && state.stops.length && await fetchOsrmMatrixForActivePoints()) {
+            cands = cands.filter(function (c, x) { return picked[x]; });
+            res = selectStopsForDays(cands, sp, nDays, 700); picked = {};
+            res.days.forEach(function (g) { g.forEach(function (x) { picked[x] = true; }); });
+            late = late.concat(cands.filter(function (c, x) { return c.must && !picked[x]; }));
+            state.stops = toStops();
+          }
+          var lastDay = Math.max(1, res.days.length);
+          late.forEach(function (c) { c.ref.day = lastDay; state.stops.push(c.ref); });
+          state.daysMode = 'auto'; state.dayGeoms = {};
+          var plan = computeSchedulePlan();
+          if (!state.strictOffline) await fetchOsrmDayGeometries(plan);
+          saveUiState(); renderAll(); fitMapToRoute();
+          if (!state.stops.length) showToast('Żaden punkt nie mieści się w limicie godzin. Zwiększ limit albo skróć wizyty.', 'warn');
+          else if (late.length) showToast('Nie mieści się w limicie: ' + late.map(function (c) { return c.store.id; }).join(', ') + '. Zostały w ostatnim dniu.', 'warn');
+          else showToast('Plan: ' + state.stops.length + ' pkt, dni: ' + plan.days.length + ', ' + Math.round(plan.totalKm) + ' km' + (skipped ? '. Pominięte niedawne: ' + skipped : '') + '.', 'success');
+        } finally { btn.disabled = false; btn.textContent = 'Zaplanuj'; }
+      }
+
       function addNearest4Stops() {
         var vis = getVisibleStores().filter(function (s) { return !s.isPlanned; });
         if (vis.length === 0) { showToast('Brak punktów w bieżącym widoku.', 'warn'); return; }
@@ -4187,7 +4387,7 @@
         wrap.innerHTML = html;
 
         // Bind timeline handlers
-        wrap.querySelectorAll('[data-stop-vis]').forEach(function (chk) { chk.onchange = function () { var idx = parseInt(chk.getAttribute('data-stop-vis'), 10); if (state.stops[idx]) { state.stops[idx].visited = chk.checked; saveUiState(); renderAll(); } }; });
+        wrap.querySelectorAll('[data-stop-vis]').forEach(function (chk) { chk.onchange = function () { var idx = parseInt(chk.getAttribute('data-stop-vis'), 10); if (state.stops[idx]) { setStopVisited(state.stops[idx], chk.checked); saveUiState(); renderAll(); } }; });
         wrap.querySelectorAll('[data-stop-day]').forEach(function (sel) { sel.onchange = function () { var idx = parseInt(sel.getAttribute('data-stop-day'), 10); if (state.stops[idx]) { state.stops[idx].day = parseInt(sel.value, 10) || 1; state.dayGeoms = {}; saveUiState(); renderAll(); } }; });
         wrap.querySelectorAll('[data-stop-dur]').forEach(function (sel) { sel.onchange = function () { var idx = parseInt(sel.getAttribute('data-stop-dur'), 10); if (state.stops[idx]) { state.stops[idx].visitMin = parseInt(sel.value, 10) || state.defaultVisitMin; saveUiState(); renderAll(); } }; });
         wrap.querySelectorAll('[data-stop-up]').forEach(function (b) { b.onclick = function () { var idx = parseInt(b.getAttribute('data-stop-up'), 10); if (idx > 0) { var t = state.stops[idx - 1]; state.stops[idx - 1] = state.stops[idx]; state.stops[idx] = t; state.dayGeoms = {}; saveUiState(); renderAll(); } }; });
@@ -4443,6 +4643,8 @@
         document.getElementById('selDaysMode').value = state.daysMode;
         document.getElementById('chkReturnHome').checked = !!state.returnToStart;
         document.getElementById('chkOvernight').checked = !!state.overnightTrips;
+        document.getElementById('selWeekDays').value = String(state.weekDays);
+        document.getElementById('selSkipWeeks').value = String(state.skipWeeks);
         document.querySelectorAll('[data-overnight-only]').forEach(function (el) { el.style.display = state.overnightTrips ? '' : 'none'; });
         document.getElementById('chkLiveWeather').checked = !!state.useLiveWeather;
         document.getElementById('chkTrafficModel').checked = !!state.useTrafficModel;
@@ -4818,6 +5020,9 @@
         // Map Orbs & Step Pick Mode
         document.getElementById('btnStepPickMap').onclick = function () { state.mapPickTarget = null; state.pickMode = true; setMobileSheet('closed'); syncPickBanner(); };
         document.getElementById('btnAddNearest4').onclick = addNearest4Stops;
+        document.getElementById('selWeekDays').onchange = function (e) { state.weekDays = parseInt(e.target.value, 10) || 5; saveUiState(); };
+        document.getElementById('selSkipWeeks').onchange = function (e) { state.skipWeeks = parseInt(e.target.value, 10) || 0; saveUiState(); };
+        document.getElementById('btnPlanWeek').onclick = planWeek;
         document.getElementById('btnExitPickBanner').onclick = function () { state.pickMode = false; state.mapPickTarget = null; syncPickBanner(); };
         document.getElementById('btnFitRoute').onclick = fitMapToRoute;
         document.getElementById('btnMyGps').onclick = function () {
