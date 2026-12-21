@@ -1,0 +1,92 @@
+const CACHE_NAME = 'road-buddy-pwa-v1.5.0';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './version.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
+];
+const VENDOR_ASSETS = [
+  './vendor/leaflet.css',
+  './vendor/leaflet.js'
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(CORE_ASSETS).catch(() => {});
+      for (const u of VENDOR_ASSETS) {
+        try {
+          const resp = await fetch(u, { cache: 'reload' });
+          if (resp && resp.ok) await cache.put(u, resp.clone());
+        } catch (e) {}
+      }
+    })
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k.startsWith('road-buddy-pwa-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (
+    url.hostname.includes('osrm.org') ||
+    url.hostname.includes('photon.komoot.io') ||
+    url.hostname.includes('nominatim.openstreetmap.org') ||
+    url.hostname.includes('open-meteo.com') ||
+    url.hostname.includes('overpass-api.de') ||
+    url.hostname.includes('overpass.kumi.systems') ||
+    url.hostname.includes('basemaps.cartocdn.com') ||
+    url.hostname.includes('tile.openstreetmap.org') ||
+    url.hostname.includes('arcgisonline.com')
+  ) {
+    return;
+  }
+
+  if (url.pathname.endsWith('version.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).catch(() => caches.match('./version.json'))
+    );
+    return;
+  }
+
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).then((resp) => {
+        if (resp && resp.ok) {
+          const cp = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, cp));
+        }
+        return resp;
+      }).catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((resp) => {
+          if (resp && resp.ok) {
+            const cp = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, cp));
+          }
+          return resp;
+        });
+      })
+    );
+  }
+});
