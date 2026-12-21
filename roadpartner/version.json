@@ -1,6 +1,6 @@
 {
   "app": "RoadPartner",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "date": "2026-12-21",
-  "notes": "• Nowa nazwa aplikacji: RoadPartner (wcześniej Road Buddy). Zapisane dane zostają bez zmian.\n• Aktualizacja nie kasuje już plików offline TerenOptimy."
+  "notes": "• Tryb ścisły offline jest teraz domyślnie włączony: aplikacja nie wysyła adresów ani współrzędnych do zewnętrznych API. Wyłączysz go w Ustawieniach, wybór zostanie zapamiętany."
 }

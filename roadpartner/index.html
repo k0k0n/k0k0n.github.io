@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     /* ==========================================================================
-       ROADPARTNER v1.5.1 — DESIGN SYSTEM UI
+       ROADPARTNER v1.5.2 — DESIGN SYSTEM UI
        • Wielowarstwowy półprzezroczysty interfejs z miękkim rozmyciem i cieniem
        • Uproszczony moduł Plan: Start GPS -> 1. Punkty -> 2. Przelicz (parametry w Ustawieniach)
        • Nowoczesne przełączniki i suwaki kapsułowe z dynamicznym wypełnieniem
@@ -1079,7 +1079,7 @@
         </svg>
       </span>
       <span class="brand-name">RoadPartner</span>
-      <span class="brand-ver">v1.5.1</span>
+      <span class="brand-ver">v1.5.2</span>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -1313,21 +1313,21 @@
       <div class="card">
         <div class="step-head" style="margin-bottom:6px;">
           <div class="step-title"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Bezpieczeństwo i tryb offline</span></div>
-          <span class="badge badge-ok" id="strictOfflineBadge">Standard</span>
+          <span class="badge badge-warn" id="strictOfflineBadge">Ścisły Offline</span>
         </div>
         <label class="check-row" style="padding:4px 0 6px;">
           <span><strong>Tryb ścisły offline</strong> (blokuj zapytania API)</span>
-          <input type="checkbox" id="chkStrictOffline" />
+          <input type="checkbox" id="chkStrictOffline" checked />
         </label>
         <div class="muted" style="line-height:1.4;">
-          Blokuje OSRM, Open-Meteo, Overpass i geokodery — trasy liczone są w 100% lokalnie bez wysyłania współrzędnych. Obsługa plików zaszyfrowanych <strong>AES-256</strong> z TerenOptima jest zawsze aktywna.
+          Blokuje OSRM, Open-Meteo, Overpass i geokodery — trasy liczone są lokalnie (w przybliżeniu), bez wysyłania współrzędnych do API. Domyślnie włączony. Podkład mapy nadal pobiera się z internetu, a przyciski Google Maps i Waze przekazują cel trasy. Obsługa plików zaszyfrowanych <strong>AES-256</strong> z TerenOptima jest zawsze aktywna.
         </div>
       </div>
 
       <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;">
         <div style="min-width:0;">
           <div class="row-flex" style="gap:6px;flex-wrap:wrap;">
-            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.5.1</span>
+            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.5.2</span>
             <span class="badge badge-ok" id="settingsVerBadge">Aktualna</span>
           </div>
           <div class="muted" id="settingsUpdSub">Offline-first • Dane i Feedback lokalnie</div>
@@ -1638,7 +1638,7 @@
         <button type="button" class="circle-close-btn" id="btnUpdModalClose" aria-label="Zamknij">×</button>
       </div>
       <div class="row-flex" style="margin-bottom:6px;flex-wrap:wrap;">
-        <span class="badge badge-ruby" id="updModalBadge">v1.5.1 → v1.5.1</span>
+        <span class="badge badge-ruby" id="updModalBadge">v1.5.2 → v1.5.2</span>
         <span class="muted" id="updModalDate"></span>
       </div>
       <div class="muted" style="font-size:12px;">Twoja baza punktów (.json), notatki Feedback i zapisane hotele pozostaną bezpieczne.</div>
@@ -1692,7 +1692,7 @@
     (function () {
       'use strict';
 
-      var APP_VERSION = '1.5.1';
+      var APP_VERSION = '1.5.2';
       function paintRangeFill(el) {
         if (!el || el.type !== 'range') return;
         var min = parseFloat(el.min); if (isNaN(min)) min = 0;
@@ -1792,7 +1792,7 @@
         daysMode: 'auto',
         useLiveWeather: true,
         useTrafficModel: true,
-        strictOffline: false,
+        strictOffline: true,
         weatherInfo: null,
 
         // Hotels
@@ -2142,7 +2142,7 @@
       function saveUiState() {
         try {
           localStorage.setItem('routepoint_ui_v1', JSON.stringify({
-            uiVer: 140,
+            uiVer: 152,
             dataUrl: state.dataUrl,
             startMode: state.startMode,
             startRpoId: state.startRpoId,
@@ -5111,6 +5111,8 @@
           if (rawUi) {
             var u = JSON.parse(rawUi);
             Object.assign(state, u);
+            // Od v1.5.2 tryb ścisły offline jest domyślnie włączony (jednorazowo także dla starszych ustawień)
+            if (!u.uiVer || Number(u.uiVer) < 152) state.strictOffline = true;
             if (!u.uiVer || Number(u.uiVer) < 101) state.mapLayer = 'esri';
             if (!u.uiVer || Number(u.uiVer) < 130) { if (!u.startMode || (u.startMode === 'rpo' && !u.startRpoId)) { state.startMode = 'gps'; state.startPoint = null; } }
             if (!u.uiVer || Number(u.uiVer) < 140) {

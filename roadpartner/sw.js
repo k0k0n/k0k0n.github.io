@@ -1,4 +1,4 @@
-const CACHE_NAME = 'road-buddy-pwa-v1.5.1';
+const CACHE_NAME = 'road-buddy-pwa-v1.5.2';
 const CORE_ASSETS = [
   './',
   './index.html',
