@@ -1,9 +1,9 @@
 /* ==========================================================================
-   TerenOptima v9.13.2 — Service Worker (100% Lokalne vendor/ + Offline-First)
+   TerenOptima v9.14.0 — Service Worker (100% Lokalne vendor/ + Offline-First)
    ========================================================================== */
 'use strict';
 
-var CACHE_NAME = 'terenoptima-pwa-v9.13.2';
+var CACHE_NAME = 'terenoptima-pwa-v9.14.0';
 var REQUIRED_CORE = [
   './index.html',
   './pwa-runtime.js',
@@ -16,6 +16,7 @@ var OPTIONAL_CORE = [
   './vendor/xlsx.full.min.js',
   './android-bridge.js',
   './ota-updater.js',
+  './install-ui.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',

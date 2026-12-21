@@ -1,8 +1,8 @@
 {
-  "name": "TerenOptima v9.6.1",
+  "name": "TerenOptima",
   "short_name": "TerenOptima",
-  "description": "TerenOptima v9.6.1 — Optymalizator Podziału Terenu",
-  "id": "./index.html",
+  "description": "Optymalizator podziału terenu",
+  "id": "/terenoptima/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
