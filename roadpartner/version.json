@@ -1,6 +1,6 @@
 {
-  "app": "Road Buddy",
-  "version": "1.5.0",
-  "date": "2026-12-17",
-  "notes": "• 🔐 Obsługa zaszyfrowanych projektów .json (AES-256-GCM + PBKDF2-SHA256) z TerenOptima: przy wgrywaniu pliku z dysku, przeciąganiu lub ładowaniu z linku URL aplikacja otwiera okno hasła i odszyfrowuje bazę lokalnie. Zwykłe pliki .json nadal działają bez zmian.\n• 🛡️ Odcięcie zewnętrznych CDN: biblioteka Leaflet ładuje się lokalnie z folderu ./vendor/ przy ścisłym nagłówku CSP (script-src 'self').\n• ✈️ Tryb ścisły offline w Ustawieniach: jeden przełącznik blokujący wszystkie zewnętrzne zapytania API (OSRM, Open-Meteo, Overpass, Photon, Nominatim) — trasy i hotele lokalne działają w 100% bez wysyłania współrzędnych."
+  "app": "RoadPartner",
+  "version": "1.5.1",
+  "date": "2026-12-21",
+  "notes": "• Nowa nazwa aplikacji: RoadPartner (wcześniej Road Buddy). Zapisane dane zostają bez zmian.\n• Aktualizacja nie kasuje już plików offline TerenOptimy."
 }

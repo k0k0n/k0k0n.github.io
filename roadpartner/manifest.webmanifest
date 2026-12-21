@@ -1,6 +1,6 @@
 {
-  "name": "Road Buddy — Planer Tras i Feedback",
-  "short_name": "Road Buddy",
+  "name": "RoadPartner — Planer Tras i Feedback",
+  "short_name": "RoadPartner",
   "description": "Planer tras dziennych z nawigacją Google Maps/Waze, bazą hoteli i modułem Feedback.",
   "start_url": "./",
   "scope": "./",
