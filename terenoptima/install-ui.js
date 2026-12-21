@@ -13,7 +13,7 @@
     if (ios) return ['Otwórz tę stronę w Safari.', 'Stuknij Udostępnij (kwadrat ze strzałką w górę).', 'Wybierz „Do ekranu początkowego” i potwierdź „Dodaj”.'];
     if (/Android/.test(ua)) {
       if (/SamsungBrowser/.test(ua)) return ['Stuknij menu ☰ na dole ekranu.', 'Wybierz „Dodaj stronę do”, a potem „Ekran startowy”.'];
-      return ['Stuknij menu ⋮ w rogu przeglądarki.', 'Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.', 'Potwierdź.'];
+      return ['Stuknij ⋮ w Chrome, obok paska adresu (nie ⋮ wewnątrz aplikacji).', 'Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.', 'Potwierdź.'];
     }
     if (/Edg\//.test(ua)) return ['Otwórz menu … w prawym górnym rogu.', 'Wybierz „Aplikacje”, a potem „Zainstaluj tę witrynę jako aplikację”.'];
     if (/Firefox\//.test(ua)) return ['Firefox na komputerze zwykle nie instaluje takich aplikacji.', 'Otwórz ten adres w Chrome lub Edge i wróć do tej karty.'];
@@ -25,6 +25,7 @@
   function render() {
     var card = document.getElementById('pwaInstallCard');
     if (!card) return;
+    card.style.display = isStandalone() ? 'none' : '';
     var badge = document.getElementById('pwaInstallBadge'), btn = document.getElementById('btnInstallApp');
     var help = document.getElementById('pwaInstallHelp'), done = isStandalone() || justInstalled;
     badge.textContent = done ? 'Zainstalowana' : 'W przeglądarce';

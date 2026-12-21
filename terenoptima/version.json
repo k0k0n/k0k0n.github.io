@@ -1,5 +1,5 @@
 {
-  "version": "9.14.0",
+  "version": "9.14.1",
   "date": "2026-12-21",
-  "notes": "• W Ustawieniach (Projekt) jest karta „Zainstaluj na telefonie lub laptopie”: przycisk instalacji albo krótka instrukcja dla Twojej przeglądarki.\n• Aplikacja ma nowy identyfikator, więc stary skrót nie blokuje instalacji spod nowego adresu."
+  "notes": "• Karta „Zainstaluj na telefonie lub laptopie” jest teraz na samej górze Ustawień."
 }
