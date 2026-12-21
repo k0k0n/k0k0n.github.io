@@ -1,6 +1,6 @@
 {
   "app": "RoadPartner",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "date": "2026-12-21",
-  "notes": "• Tryb ścisły offline jest teraz domyślnie włączony: aplikacja nie wysyła adresów ani współrzędnych do zewnętrznych API. Wyłączysz go w Ustawieniach, wybór zostanie zapamiętany."
+  "notes": "• Nowe układanie dni: każdy dzień rusza z punktu startu i do niego wraca, a dojazdy i powroty wliczają się w limit godzin.\n• Hotele są schowane. Włączysz je w Ustawieniach przełącznikiem „Nocleg w trasie”.\n• Aplikacja ostrzega, gdy któryś dzień przekracza limit."
 }

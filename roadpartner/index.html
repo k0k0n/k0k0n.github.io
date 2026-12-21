@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     /* ==========================================================================
-       ROADPARTNER v1.5.2 — DESIGN SYSTEM UI
+       ROADPARTNER v1.6.0 — DESIGN SYSTEM UI
        • Wielowarstwowy półprzezroczysty interfejs z miękkim rozmyciem i cieniem
        • Uproszczony moduł Plan: Start GPS -> 1. Punkty -> 2. Przelicz (parametry w Ustawieniach)
        • Nowoczesne przełączniki i suwaki kapsułowe z dynamicznym wypełnieniem
@@ -1079,7 +1079,7 @@
         </svg>
       </span>
       <span class="brand-name">RoadPartner</span>
-      <span class="brand-ver">v1.5.2</span>
+      <span class="brand-ver">v1.6.0</span>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -1255,13 +1255,13 @@
             <label class="flbl" for="inpMaxDayHours">Maks. dzień pracy (h)</label>
             <input type="number" id="inpMaxDayHours" min="4" max="16" step="0.5" value="8" />
           </div>
-          <div>
+          <div data-overnight-only>
             <label class="flbl" for="inpNextDayTime">Wyjazd z hotelu</label>
             <input type="time" id="inpNextDayTime" value="09:00" />
           </div>
         </div>
 
-        <div class="slider-wrap">
+        <div class="slider-wrap" data-overnight-only>
           <div class="slider-head">
             <span class="ui-lbl"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 15h20"/><path d="M4 11V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg><span>Sugeruj hotel powyżej</span></span>
             <span class="badge badge-ruby" id="lblHotelKmSettings">200 km</span>
@@ -1272,6 +1272,10 @@
         <label class="check-row" style="padding:4px 0;">
           <span class="ui-lbl"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Powrót do punktu startu (pętla)</span></span>
           <input type="checkbox" id="chkReturnHome" checked />
+        </label>
+        <label class="check-row" style="padding:4px 0;">
+          <span class="ui-lbl"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 15h20"/><path d="M4 11V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg><span>Nocleg w trasie (hotele)</span></span>
+          <input type="checkbox" id="chkOvernight" />
         </label>
         <label class="check-row" style="padding:4px 0;">
           <span class="ui-lbl"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Pogoda na żywo (Open-Meteo)</span></span>
@@ -1304,7 +1308,7 @@
           <span>Tryb ciemny</span>
           <input type="checkbox" id="chkDarkTheme" />
         </label>
-        <details style="margin-top:6px;">
+        <details style="margin-top:6px;" data-overnight-only>
           <summary class="ui-lbl" style="font-size:11.5px;font-weight:700;color:var(--text-muted);cursor:pointer;"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Moje sprawdzone hotele (<span id="favHotelCnt">0</span>)</span></summary>
           <div id="favHotelsList" style="margin-top:7px;"></div>
         </details>
@@ -1327,7 +1331,7 @@
       <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;">
         <div style="min-width:0;">
           <div class="row-flex" style="gap:6px;flex-wrap:wrap;">
-            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.5.2</span>
+            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.6.0</span>
             <span class="badge badge-ok" id="settingsVerBadge">Aktualna</span>
           </div>
           <div class="muted" id="settingsUpdSub">Offline-first • Dane i Feedback lokalnie</div>
@@ -1638,7 +1642,7 @@
         <button type="button" class="circle-close-btn" id="btnUpdModalClose" aria-label="Zamknij">×</button>
       </div>
       <div class="row-flex" style="margin-bottom:6px;flex-wrap:wrap;">
-        <span class="badge badge-ruby" id="updModalBadge">v1.5.2 → v1.5.2</span>
+        <span class="badge badge-ruby" id="updModalBadge">v1.6.0 → v1.6.0</span>
         <span class="muted" id="updModalDate"></span>
       </div>
       <div class="muted" style="font-size:12px;">Twoja baza punktów (.json), notatki Feedback i zapisane hotele pozostaną bezpieczne.</div>
@@ -1692,7 +1696,7 @@
     (function () {
       'use strict';
 
-      var APP_VERSION = '1.5.2';
+      var APP_VERSION = '1.6.0';
       function paintRangeFill(el) {
         if (!el || el.type !== 'range') return;
         var min = parseFloat(el.min); if (isNaN(min)) min = 0;
@@ -1795,7 +1799,8 @@
         strictOffline: true,
         weatherInfo: null,
 
-        // Hotels
+        // Hotels (używane tylko przy włączonym "Nocleg w trasie")
+        overnightTrips: false,
         hotelThresholdKm: 200,
         hotelSearchAnchor: 'end',
         hotels: {},
@@ -2161,6 +2166,7 @@
             useLiveWeather: state.useLiveWeather,
             useTrafficModel: state.useTrafficModel,
             strictOffline: !!state.strictOffline,
+            overnightTrips: !!state.overnightTrips,
             hotelThresholdKm: state.hotelThresholdKm,
             hotelSearchAnchor: state.hotelSearchAnchor,
             suggestScope: state.suggestScope,
@@ -2945,6 +2951,8 @@
         return out;
       }
 
+      function getActiveHotels() { return state.overnightTrips ? (state.hotels || {}) : {}; }
+
       function getEffectiveStart() {
         if (state.startMode === 'first') return null;
         if (state.startPoint && isValidCoord(state.startPoint.lat, state.startPoint.lon)) return state.startPoint;
@@ -2964,7 +2972,8 @@
           var s = storeById[state.stops[i].storeId];
           if (s) reg(s);
         }
-        Object.keys(state.hotels || {}).forEach(function (nk) { if (state.hotels[nk]) reg(state.hotels[nk]); });
+        var actH = getActiveHotels();
+        Object.keys(actH).forEach(function (nk) { if (actH[nk]) reg(actH[nk]); });
         if (pts.length < 2 || pts.length > 80) return false;
         try {
           var coords = pts.map(function (p) { return p.lon.toFixed(5) + ',' + p.lat.toFixed(5); }).join(';');
@@ -3068,6 +3077,101 @@
         return bestOrd.map(function (idx) { return stopObjs[idx]; });
       }
 
+      /* Planer dni z codziennym wyjazdem ze startu (i powrotem, jeśli włączony).
+         Od razu dzieli punkty na dni: najpierw limit godzin, potem mało dni i mało jazdy. */
+      function planDailyLoops(stopObjs, sp) {
+        var n = stopObjs.length, H = n;
+        var fixedDays = state.daysMode === 'auto' ? 0 : Math.min(n, Math.max(1, parseInt(state.daysMode, 10) || 1));
+        if (fixedDays === 1 || n === 1) {
+          var one = solveTspOrder(stopObjs, sp, state.returnToStart);
+          one.forEach(function (o) { o.day = 1; });
+          return one;
+        }
+        var maxMin = Math.max(240, (Number(state.maxDayHours) || 8) * 60);
+        var t0 = parseTimeToMin(state.startTime), wM = getWeatherMult(), back = !!state.returnToStart;
+        var DAY_COST = 240, OVER_COST = 20, tEnd = Date.now() + 1500;
+        var pts = stopObjs.map(function (o) { return o.store; }).concat([sp]);
+        var vis = stopObjs.map(function (o) { return Number(o.visitMin) || state.defaultVisitMin; });
+        var base = pts.map(function (a) { return pts.map(function (b) { return a === b ? 0 : getLeg(a, b).baseMin; }); });
+        var mult = new Float64Array(1440);
+        for (var m = 0; m < 1440; m++) mult[m] = wM * estimateTrafficFactor(m).mult;
+        function cost(g) {
+          if (!g.length) return 0;
+          var t = t0, drive = 0, prev = H, leg;
+          for (var i = 0; i < g.length; i++) {
+            leg = Math.max(1, Math.round(base[prev][g[i]] * mult[t % 1440]));
+            drive += leg; t += leg + vis[g[i]]; prev = g[i];
+          }
+          if (back) { leg = Math.max(1, Math.round(base[prev][H] * mult[t % 1440])); drive += leg; t += leg; }
+          var tot = t - t0, over = tot - maxMin, c = drive + (over > 0 ? over * OVER_COST : 0) + (over > 5 ? 600 : 0);
+          return c + (fixedDays ? 0.25 * tot * tot / maxMin : DAY_COST);
+        }
+        var seed = 7;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        function ins(g, pos, x) { return g.slice(0, pos).concat([x], g.slice(pos)); }
+        function build(order) {
+          var gs = [];
+          order.forEach(function (x) {
+            var bG = -1, bP = 0, bD = (!fixedDays || gs.length < fixedDays) ? cost([x]) : 1e18;
+            if (fixedDays && gs.length < fixedDays) bD = -1;
+            if (bD >= 0) gs.forEach(function (g, gi) {
+              var c0 = cost(g);
+              for (var q = 0; q <= g.length; q++) { var d = cost(ins(g, q, x)) - c0; if (d < bD) { bD = d; bG = gi; bP = q; } }
+            });
+            if (bG < 0) gs.push([x]); else gs[bG] = ins(gs[bG], bP, x);
+          });
+          return gs;
+        }
+        function improve(gs) {
+          var cs = gs.map(cost), better = true;
+          function put(a, ga, b, gb) {
+            var ca = cost(ga), cb = b === a ? 0 : cost(gb);
+            if (ca + cb >= cs[a] + (b === a ? 0 : cs[b]) - 0.01) return false;
+            gs[a] = ga; cs[a] = ca; if (b !== a) { gs[b] = gb; cs[b] = cb; }
+            return true;
+          }
+          function step(a, i) {
+            var x = gs[a][i], rest = gs[a].filter(function (_, k) { return k !== i; });
+            for (var j = i + 1; j < gs[a].length; j++) {
+              if (put(a, gs[a].slice(0, i).concat(gs[a].slice(i, j + 1).reverse(), gs[a].slice(j + 1)), a)) return true;
+            }
+            for (var p0 = 0; p0 <= rest.length; p0++) if (p0 !== i && put(a, ins(rest, p0, x), a)) return true;
+            for (var b = 0; b < gs.length; b++) {
+              if (b === a) continue;
+              for (var q = 0; q <= gs[b].length; q++) {
+                if ((!fixedDays || rest.length) && put(a, rest, b, ins(gs[b], q, x))) return true;
+                if (q < gs[b].length) {
+                  var ga = gs[a].slice(), gb = gs[b].slice(); ga[i] = gb[q]; gb[q] = x;
+                  if (put(a, ga, b, gb)) return true;
+                }
+              }
+            }
+            return false;
+          }
+          while (better && Date.now() < tEnd) {
+            better = false;
+            for (var a = 0; a < gs.length; a++) for (var i = 0; i < gs[a].length; i++) if (step(a, i)) better = true;
+          }
+          gs = gs.filter(function (g) { return g.length; });
+          return { gs: gs, c: gs.reduce(function (acc, g) { return acc + cost(g); }, 0) };
+        }
+        var idx = stopObjs.map(function (_, i) { return i; });
+        var far = idx.slice().sort(function (a, b) { return base[H][b] - base[H][a]; });
+        var ang = idx.slice().sort(function (a, b) {
+          return Math.atan2(pts[a].lat - sp.lat, pts[a].lon - sp.lon) - Math.atan2(pts[b].lat - sp.lat, pts[b].lon - sp.lon);
+        });
+        var best = null;
+        for (var r = 0; r < 40 && (r === 0 || Date.now() < tEnd); r++) {
+          var ord = r === 0 ? far : (r === 1 ? ang : idx.map(function (i) { return [rnd(), i]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (z) { return z[1]; }));
+          var res = improve(build(ord));
+          if (!best || res.c < best.c - 0.01) best = res;
+        }
+        best.gs.sort(function (a, b) { return Math.min.apply(null, a) - Math.min.apply(null, b); });
+        var out = [];
+        best.gs.forEach(function (g, gi) { g.forEach(function (x) { stopObjs[x].day = gi + 1; out.push(stopObjs[x]); }); });
+        return out;
+      }
+
       function assignDaysToOrderedStops(orderedStops) {
         var n = orderedStops.length;
         if (n === 0) return;
@@ -3133,21 +3237,21 @@
           var realDayNum = di + 1, items = byDay[dayNums[di]];
           for (var ni = 0; ni < items.length; ni++) items[ni].ref.day = realDayNum;
           var isFirst = (di === 0), isLast = (di === dayNums.length - 1);
-          var prevHotel = !isFirst ? (state.hotels[String(realDayNum - 1)] || null) : null;
-          var nextHotel = !isLast ? (state.hotels[String(realDayNum)] || null) : null;
+          var prevHotel = !isFirst ? (getActiveHotels()[String(realDayNum - 1)] || null) : null;
+          var nextHotel = !isLast ? (getActiveHotels()[String(realDayNum)] || null) : null;
 
           var origin = null;
-          if (isFirst) origin = sp ? { label: sp.label, lat: sp.lat, lon: sp.lon, type: 'home' } : null;
+          if (isFirst || !state.overnightTrips) origin = sp ? { label: sp.label, lat: sp.lat, lon: sp.lon, type: 'home' } : null;
           else if (prevHotel) origin = { label: '🏨 ' + prevHotel.name, lat: prevHotel.lat, lon: prevHotel.lon, type: 'hotel' };
-          else {
+          else if (state.overnightTrips) {
             var prevLast = byDay[dayNums[di - 1]][byDay[dayNums[di - 1]].length - 1].store;
             origin = { label: '🛏️ Nocleg w okolicy: ' + prevLast.city, lat: prevLast.lat, lon: prevLast.lon, type: 'overnight' };
           }
           var destination = null;
           if (!isLast && nextHotel) destination = { label: '🏨 ' + nextHotel.name, lat: nextHotel.lat, lon: nextHotel.lon, type: 'hotel' };
-          else if (isLast && state.returnToStart && sp) destination = { label: sp.label, lat: sp.lat, lon: sp.lon, type: 'home' };
+          else if ((isLast || !state.overnightTrips) && state.returnToStart && sp) destination = { label: sp.label, lat: sp.lat, lon: sp.lon, type: 'home' };
 
-          var curTime = parseTimeToMin(isFirst ? state.startTime : state.nextDayStartTime);
+          var curTime = parseTimeToMin((isFirst || !state.overnightTrips) ? state.startTime : state.nextDayStartTime);
           var dayStartTime = curTime, dayKm = 0, dayDrive = 0, dayVisit = 0, prevPt = origin, timelineStops = [];
           for (var si = 0; si < items.length; si++) {
             globalSeq++;
@@ -3195,7 +3299,10 @@
         if (state.startMode === 'rpo' && state.startRpoId) refRpoIds[String(state.startRpoId)] = true;
         var sp = getEffectiveStart(), chain = [];
         if (sp) chain.push({ lat: sp.lat, lon: sp.lon });
-        for (var i = 0; i < ordered.length; i++) chain.push({ lat: ordered[i].lat, lon: ordered[i].lon });
+        for (var cd = 0; cd < plan.days.length; cd++) {
+          if (cd > 0 && sp && !state.overnightTrips) chain.push({ lat: sp.lat, lon: sp.lon });
+          for (var i = 0; i < plan.days[cd].stops.length; i++) chain.push({ lat: plan.days[cd].stops[i].store.lat, lon: plan.days[cd].stops[i].store.lon });
+        }
         if (sp && state.returnToStart) chain.push({ lat: sp.lat, lon: sp.lon });
 
         var corrPts = [];
@@ -3404,8 +3511,9 @@
         if (allowNet) await Promise.all([fetchOsrmMatrixForActivePoints(), fetchLiveWeatherForRoute(false)]);
         var sp = getEffectiveStart();
         var stopObjs = state.stops.map(function (st) { return { ref: st, store: storeById[st.storeId], visitMin: st.visitMin }; }).filter(function (x) { return !!x.store; });
-        var ordered = solveTspOrder(stopObjs, sp, state.returnToStart);
-        assignDaysToOrderedStops(ordered);
+        var dailyLoops = !state.overnightTrips && !!sp && stopObjs.length > 0, ordered;
+        if (dailyLoops) ordered = planDailyLoops(stopObjs, sp);
+        else { ordered = solveTspOrder(stopObjs, sp, state.returnToStart); assignDaysToOrderedStops(ordered); }
         state.stops = ordered.map(function (o) { o.ref.day = o.day || o.ref.day || 1; return o.ref; });
         var plan = computeSchedulePlan();
         if (allowNet) await fetchOsrmDayGeometries(plan);
@@ -3413,6 +3521,9 @@
         saveUiState(); renderAll(); fitMapToRoute();
         if (btn) { btn.disabled = false; btn.innerHTML = '<svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 11.5 14 11 22 20 10 12.5 10 13 2"/></svg><span>Przelicz drogi, pogodę i korki</span>'; }
         showToast('Gotowe: ' + state.stops.length + ' pkt (' + plan.days.length + (plan.days.length === 1 ? ' dzień' : ' dni') + ', ' + Math.round(plan.totalKm) + ' km' + (state.strictOffline ? ' • tryb ścisły offline' : '') + ').', 'success');
+        var overDays = plan.days.filter(function (d) { return d.overtime; }).map(function (d) { return 'D' + d.dayNum; });
+        if (overDays.length) showToast('Ponad limit godzin: ' + overDays.join(', ') + '. Skróć wizyty, dodaj dzień albo włącz „Nocleg w trasie”.', 'warn');
+        else if (!sp && !state.overnightTrips && plan.days.length > 1) showToast('Ustaw punkt startu, aby policzyć codzienne dojazdy i powroty.', 'warn');
       }
 
       function buildWazeUrl(pt) {
@@ -3780,7 +3891,7 @@
 
         // Hotel markers
         for (var hi = 0; hi < plan.days.length - 1; hi++) {
-          var nightIdx = plan.days[hi].dayNum, hObj = state.hotels[String(nightIdx)];
+          var nightIdx = plan.days[hi].dayNum, hObj = getActiveHotels()[String(nightIdx)];
           if (!hObj || !isValidCoord(hObj.lat, hObj.lon)) continue;
           var hotIco = L.divIcon({ className: '', html: '<div class="rp-pin-hotel" title="Hotel: ' + esc(hObj.name) + '"><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 15h20"/><path d="M4 11V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg></div>', iconSize: [32, 32], iconAnchor: [16, 16] });
           var hGUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + hObj.lat.toFixed(5) + ',' + hObj.lon.toFixed(5);
@@ -3822,7 +3933,7 @@
         var pts = [], sp = getEffectiveStart();
         if (sp && state.stops.length > 0) pts.push([sp.lat, sp.lon]);
         for (var i = 0; i < state.stops.length; i++) { var s = storeById[state.stops[i].storeId]; if (s) pts.push([s.lat, s.lon]); }
-        Object.keys(state.hotels || {}).forEach(function (k) { var h = state.hotels[k]; if (h && isValidCoord(h.lat, h.lon)) pts.push([h.lat, h.lon]); });
+        Object.keys(getActiveHotels()).forEach(function (k) { var h = state.hotels[k]; if (h && isValidCoord(h.lat, h.lon)) pts.push([h.lat, h.lon]); });
         if (pts.length >= 2) map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: 12 });
         else if (pts.length === 1) map.setView(pts[0], 11);
         else fitMapToVisible();
@@ -3995,7 +4106,7 @@
             var gUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat.toFixed(5) + ',' + st.lon.toFixed(5);
             var wUrl = 'https://waze.com/ul?ll=' + st.lat.toFixed(5) + ',' + st.lon.toFixed(5) + '&navigate=yes';
             var dayOpts = '';
-            for (var dc = 1; dc <= Math.min(6, totalDaysCount + 1); dc++) dayOpts += '<option value="' + dc + '"' + (dc === d.dayNum ? ' selected' : '') + '>D' + dc + '</option>';
+            for (var dc = 1; dc <= Math.min(31, totalDaysCount + 1); dc++) dayOpts += '<option value="' + dc + '"' + (dc === d.dayNum ? ' selected' : '') + '>D' + dc + '</option>';
             var visitOpts = [15, 30, 45, 60, 75, 90, 120, 150, 180].map(function (vm) { return '<option value="' + vm + '"' + (vm === it.visitMin ? ' selected' : '') + '>' + vm + 'm</option>'; }).join('');
             var fbBtnCls = fbSt.latest ? (fbSt.latest.sentiment === 'pos' ? 'btn-ok' : (fbSt.latest.sentiment === 'neg' ? 'btn-danger' : 'btn-warn')) : '';
             var fbBtnTxt = fbSt.latest ? (FB_META[fbSt.latest.sentiment].dot + ' ' + fbSt.count) : SVG_NOTE_SM;
@@ -4028,7 +4139,7 @@
           }
           html += '</div>';
 
-          if (di < plan.days.length - 1) {
+          if (state.overnightTrips && di < plan.days.length - 1) {
             var nIdx = d.dayNum, hObj = state.hotels[String(nIdx)] || null, hSug = state.hotelSuggestions[String(nIdx)] || null;
             var anc = getHotelAnchorCoords(plan, nIdx);
             var gPricesUrl = anc ? ('https://www.google.com/maps/search/hotel/@' + anc.lat.toFixed(5) + ',' + anc.lon.toFixed(5) + ',13z') : '#';
@@ -4254,7 +4365,7 @@
         // Hotel Alert Banner
         var hAlert = document.getElementById('hotelAlertBanner');
         var thrKm = Number(state.hotelThresholdKm) || 200;
-        if (plan.totalStops >= 1 && plan.days.length === 1 && plan.maxFromStartKm >= thrKm) {
+        if (state.overnightTrips && plan.totalStops >= 1 && plan.days.length === 1 && plan.maxFromStartKm >= thrKm) {
           document.getElementById('hotelAlertTitle').textContent = 'Najdalszy punkt: ' + Math.round(plan.maxFromStartKm) + ' km od startu (próg ' + thrKm + ' km)';
           document.getElementById('hotelAlertDesc').textContent = (plan.farthestStore ? (plan.farthestStore.id + ' ' + plan.farthestStore.city + ' przekracza próg. ') : '') + 'Podziel trasę na 2 dni i zobacz pobliskie hotele prosto w aplikacji.';
           hAlert.classList.add('visible');
@@ -4331,6 +4442,8 @@
         document.getElementById('inpMaxDayHours').value = state.maxDayHours;
         document.getElementById('selDaysMode').value = state.daysMode;
         document.getElementById('chkReturnHome').checked = !!state.returnToStart;
+        document.getElementById('chkOvernight').checked = !!state.overnightTrips;
+        document.querySelectorAll('[data-overnight-only]').forEach(function (el) { el.style.display = state.overnightTrips ? '' : 'none'; });
         document.getElementById('chkLiveWeather').checked = !!state.useLiveWeather;
         document.getElementById('chkTrafficModel').checked = !!state.useTrafficModel;
         document.getElementById('chkShowPlanned').checked = !!state.showPlanned;
@@ -4642,7 +4755,7 @@
           if (d.origin) lines.push('  ' + fmtMinToTime(d.startMin) + '  ' + d.origin.label);
           d.stops.forEach(function (it) { lines.push('  ' + fmtMinToTime(it.arrMin) + '–' + fmtMinToTime(it.depMin) + '  #' + it.seq + ' ' + it.store.id + ' ' + it.store.city + (it.store.address ? ', ' + it.store.address : '')); });
           if (d.destination) lines.push('  ' + fmtMinToTime(d.endMin) + '  ' + d.destination.label);
-          if (di < plan.days.length - 1 && state.hotels[String(d.dayNum)]) lines.push('  🏨 Nocleg: ' + state.hotels[String(d.dayNum)].name);
+          if (di < plan.days.length - 1 && getActiveHotels()[String(d.dayNum)]) lines.push('  🏨 Nocleg: ' + state.hotels[String(d.dayNum)].name);
         });
         var txt = lines.join('\n');
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showToast('Skopiowano plan do schowka.', 'success'); });
@@ -4794,6 +4907,11 @@
         document.getElementById('chkReturnHome').onchange = function (e) { state.returnToStart = e.target.checked; state.dayGeoms = {}; saveUiState(); renderAll(); };
         document.getElementById('chkLiveWeather').onchange = function (e) { state.useLiveWeather = e.target.checked; saveUiState(); if (state.useLiveWeather) fetchLiveWeatherForRoute(true); else { state.weatherInfo = null; renderAll(); } };
         document.getElementById('chkTrafficModel').onchange = function (e) { state.useTrafficModel = e.target.checked; saveUiState(); renderAll(); };
+
+        document.getElementById('chkOvernight').onchange = function (e) {
+          state.overnightTrips = !!e.target.checked; state.dayGeoms = {}; saveUiState(); renderAll();
+          showToast((state.overnightTrips ? 'Włączono nocleg w trasie — kolejny dzień rusza z hotelu.' : 'Każdy dzień rusza z punktu startu.') + (state.stops.length > 1 ? ' Kliknij optymalizację, aby ułożyć trasę od nowa.' : ''), 'success');
+        };
 
         // Synced Hotel Km Sliders
         function onHotelKmSlider(val) {
