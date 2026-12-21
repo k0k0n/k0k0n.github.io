@@ -1,6 +1,6 @@
 {
   "app": "RoadPartner",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "date": "2026-12-21",
-  "notes": "• „Zaplanuj mi tydzień”: podajesz liczbę dni, a aplikacja dobiera jak najwięcej punktów w limicie godzin przy jak najkrótszej jeździe.\n• Aplikacja pamięta odhaczone wizyty i pomija niedawno odwiedzone punkty.\n• Karta „Zainstaluj na telefonie lub laptopie” w Ustawieniach."
+  "notes": "• Karta „Zainstaluj na telefonie lub laptopie” jest teraz na samej górze Ustawień."
 }
