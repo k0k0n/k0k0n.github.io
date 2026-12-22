@@ -1,5 +1,5 @@
 {
-  "version": "9.16.0",
+  "version": "9.16.1",
   "date": "2026-12-21",
-  "notes": "• Podgląd mobilny jest teraz szyfrowany i otwierany hasłem.\n• Naprawiony błąd, przez który podgląd mobilny pokazywał 0 punktów."
+  "notes": "• Podgląd mobilny startuje z mapą „Polska Offline”, bez pobierania kafelków z internetu."
 }
