@@ -1,5 +1,5 @@
 {
-  "version": "9.16.1",
+  "version": "9.17.0",
   "date": "2026-12-21",
-  "notes": "• Podgląd mobilny startuje z mapą „Polska Offline”, bez pobierania kafelków z internetu."
+  "notes": "• Optymalizacja liczy się w tle: ekran nie zamiera, a liczenie można anulować."
 }
