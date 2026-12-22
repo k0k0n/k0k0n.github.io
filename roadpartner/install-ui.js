@@ -45,7 +45,17 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; render(); });
   window.addEventListener('appinstalled', function () { deferred = null; justInstalled = true; render(); });
 
+  /* Prośba, by przeglądarka nie kasowała danych sama, np. przy braku miejsca */
+  async function keepData(ask) {
+    var el = document.getElementById('storageStatus'), st = navigator.storage, on = false;
+    try { on = !!(st && st.persisted && await st.persisted()); if (!on && ask && st && st.persist) on = await st.persist(); } catch (e) {}
+    if (el) el.textContent = on ? 'Dane chronione przed automatycznym usunięciem' : 'Przeglądarka może usunąć dane przy braku miejsca. Rób kopie.';
+  }
+
   function init() {
+    keepData(false);
+    document.addEventListener('click', function () { keepData(true); }, { once: true, capture: true });
+    window.addEventListener('appinstalled', function () { keepData(true); });
     var btn = document.getElementById('btnInstallApp');
     if (btn) btn.addEventListener('click', async function () {
       var ev = deferred;

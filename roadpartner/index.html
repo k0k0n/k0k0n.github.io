@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     /* ==========================================================================
-       ROADPARTNER v1.7.1 — DESIGN SYSTEM UI
+       ROADPARTNER v1.8.0 — DESIGN SYSTEM UI
        • Wielowarstwowy półprzezroczysty interfejs z miękkim rozmyciem i cieniem
        • Uproszczony moduł Plan: Start GPS -> 1. Punkty -> 2. Przelicz (parametry w Ustawieniach)
        • Nowoczesne przełączniki i suwaki kapsułowe z dynamicznym wypełnieniem
@@ -574,7 +574,7 @@
 
     /* Form Controls, Capsule Sliders & Toggle Switches */
     label.flbl { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-    input[type="text"], input[type="url"], input[type="number"], input[type="time"] {
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], input[type="time"] {
       width: 100%; border: 0.5px solid var(--lg-rim-subtle);
       background: var(--lg-glass-well); color: var(--text);
       font-family: inherit; font-size: 12.5px; font-weight: 600;
@@ -1079,7 +1079,7 @@
         </svg>
       </span>
       <span class="brand-name">RoadPartner</span>
-      <span class="brand-ver">v1.7.1</span>
+      <span class="brand-ver">v1.8.0</span>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -1187,6 +1187,24 @@
           <input type="checkbox" id="chkColorByFeedbackSettings" />
         </label>
         <button type="button" class="btn btn-ok btn-block" id="btnExportCsvSettings"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Eksportuj Feedback do CSV (Excel)</span></button>
+      </div>
+
+      <div class="card" id="backupCard">
+        <div class="step-head" style="margin-bottom:6px;">
+          <div class="step-title"><span>Kopia zapasowa</span></div>
+          <span class="badge badge-ok">AES-256</span>
+        </div>
+        <div class="muted" style="margin-bottom:8px;line-height:1.42;">Punkty, trasa, historia wizyt, notatki i ustawienia w jednym pliku. Przeniesiesz go też na drugie urządzenie. Hasła nie da się odzyskać.</div>
+        <label class="flbl" for="inpBackupPass1">Hasło do kopii (min. 12 znaków)</label>
+        <div class="pwd-wrap" style="margin-bottom:6px;"><input type="password" id="inpBackupPass1" autocomplete="new-password" /></div>
+        <label class="flbl" for="inpBackupPass2">Powtórz hasło</label>
+        <div class="pwd-wrap" style="margin-bottom:6px;"><input type="password" id="inpBackupPass2" autocomplete="new-password" /></div>
+        <div class="pwd-err-txt" id="backupErr"></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="btnBackupSave">Zapisz kopię</button>
+          <button type="button" class="btn" id="btnBackupLoad">Wczytaj kopię</button>
+        </div>
+        <div class="muted" id="storageStatus" style="margin-top:8px;"></div>
       </div>
 
       <div class="card">
@@ -1337,7 +1355,7 @@
       <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;">
         <div style="min-width:0;">
           <div class="row-flex" style="gap:6px;flex-wrap:wrap;">
-            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.7.1</span>
+            <span style="font-weight:800;font-size:12px;">RoadPartner PWA v1.8.0</span>
             <span class="badge badge-ok" id="settingsVerBadge">Aktualna</span>
           </div>
           <div class="muted" id="settingsUpdSub">Offline-first • Dane i Feedback lokalnie</div>
@@ -1668,7 +1686,7 @@
         <button type="button" class="circle-close-btn" id="btnUpdModalClose" aria-label="Zamknij">×</button>
       </div>
       <div class="row-flex" style="margin-bottom:6px;flex-wrap:wrap;">
-        <span class="badge badge-ruby" id="updModalBadge">v1.7.1 → v1.7.1</span>
+        <span class="badge badge-ruby" id="updModalBadge">v1.8.0 → v1.8.0</span>
         <span class="muted" id="updModalDate"></span>
       </div>
       <div class="muted" style="font-size:12px;">Twoja baza punktów (.json), notatki Feedback i zapisane hotele pozostaną bezpieczne.</div>
@@ -1723,7 +1741,7 @@
     (function () {
       'use strict';
 
-      var APP_VERSION = '1.7.1';
+      var APP_VERSION = '1.8.0';
       function paintRangeFill(el) {
         if (!el || el.type !== 'range') return;
         var min = parseFloat(el.min); if (isNaN(min)) min = 0;
@@ -1952,8 +1970,9 @@
       function estRoad(lat1, lon1, lat2, lon2) {
         var hav = haversineKm(lat1, lon1, lat2, lon2);
         var km = hav * 1.28;
-        var speed = km < 25 ? 46 : (km < 90 ? 64 : 78);
-        return { km: km, min: Math.max(1, Math.round((km / speed) * 60)), real: false };
+        // Ten sam wzór co w TerenOptimie: ciągły, więc dalszy punkt nigdy nie wychodzi szybszy
+        var min = km < 0.3 ? 1 : (km <= 25 ? 3 + km * 1.2 : (km <= 90 ? 33 + (km - 25) * 0.8 : 85 + (km - 90) * 0.62));
+        return { km: km, min: Math.max(1, Math.round(min)), real: false };
       }
 
       function legKey(a, b) {
@@ -2174,51 +2193,56 @@
         } catch (e) { return null; }
       }
 
+      function uiSnapshot() {
+        return {
+        uiVer: 152,
+        dataUrl: state.dataUrl,
+        startMode: state.startMode,
+        startRpoId: state.startRpoId,
+        startKooId: state.startKooId,
+        showAllScope: state.showAllScope,
+        showPlanned: state.showPlanned,
+        mapLayer: state.mapLayer,
+        darkTheme: state.darkTheme,
+        startPoint: state.startPoint,
+        returnToStart: state.returnToStart,
+        startTime: state.startTime,
+        nextDayStartTime: state.nextDayStartTime,
+        defaultVisitMin: state.defaultVisitMin,
+        maxDayHours: state.maxDayHours,
+        daysMode: state.daysMode,
+        useLiveWeather: state.useLiveWeather,
+        useTrafficModel: state.useTrafficModel,
+        strictOffline: !!state.strictOffline,
+        overnightTrips: !!state.overnightTrips,
+        weekDays: state.weekDays,
+        skipWeeks: state.skipWeeks,
+        visitLog: state.visitLog || {},
+        hotelThresholdKm: state.hotelThresholdKm,
+        hotelSearchAnchor: state.hotelSearchAnchor,
+        suggestScope: state.suggestScope,
+        suggestRadiusKm: state.suggestRadiusKm,
+        colorMapByFeedback: state.colorMapByFeedback,
+        stops: state.stops,
+        hotels: state.hotels,
+        favoriteHotels: state.favoriteHotels
+        };
+      }
+
       function saveUiState() {
         try {
-          localStorage.setItem('routepoint_ui_v1', JSON.stringify({
-            uiVer: 152,
-            dataUrl: state.dataUrl,
-            startMode: state.startMode,
-            startRpoId: state.startRpoId,
-            startKooId: state.startKooId,
-            showAllScope: state.showAllScope,
-            showPlanned: state.showPlanned,
-            mapLayer: state.mapLayer,
-            darkTheme: state.darkTheme,
-            startPoint: state.startPoint,
-            returnToStart: state.returnToStart,
-            startTime: state.startTime,
-            nextDayStartTime: state.nextDayStartTime,
-            defaultVisitMin: state.defaultVisitMin,
-            maxDayHours: state.maxDayHours,
-            daysMode: state.daysMode,
-            useLiveWeather: state.useLiveWeather,
-            useTrafficModel: state.useTrafficModel,
-            strictOffline: !!state.strictOffline,
-            overnightTrips: !!state.overnightTrips,
-            weekDays: state.weekDays,
-            skipWeeks: state.skipWeeks,
-            visitLog: state.visitLog || {},
-            hotelThresholdKm: state.hotelThresholdKm,
-            hotelSearchAnchor: state.hotelSearchAnchor,
-            suggestScope: state.suggestScope,
-            suggestRadiusKm: state.suggestRadiusKm,
-            colorMapByFeedback: state.colorMapByFeedback,
-            stops: state.stops,
-            hotels: state.hotels,
-            favoriteHotels: state.favoriteHotels
-          }));
+          localStorage.setItem('routepoint_ui_v1', JSON.stringify(uiSnapshot()));
         } catch (e) {}
       }
 
       async function saveFeedbackDb() {
-        await idbPut('feedback_db', state.feedbackNotes || []);
+        var ok = await idbPut('feedback_db', state.feedbackNotes || []);
         try { localStorage.setItem('routepoint_fb_backup_v1', JSON.stringify(state.feedbackNotes || [])); } catch (e) {}
+        return ok === true;
       }
 
       async function saveBaseDatabase() {
-        await idbPut('base_db', {
+        return true === await idbPut('base_db', {
           meta: state.meta,
           vocab: state.vocab,
           stores: state.stores,
@@ -2227,6 +2251,91 @@
           hq: state.hq,
           investments: state.investments
         });
+      }
+
+      /* --- Pełna kopia zapasowa: punkty, trasa, wizyty, notatki i ustawienia w jednym zaszyfrowanym pliku --- */
+      function u8ToBase64(u8) {
+        var out = '';
+        for (var i = 0; i < u8.length; i += 32768) out += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+        return btoa(out);
+      }
+
+      async function encryptJsonEnvelopeAes(obj, password) {
+        if (!window.crypto || !window.crypto.subtle) throw new Error('Brak Web Crypto API (wymagane HTTPS, localhost lub PWA).');
+        var enc = new TextEncoder(), iter = 600000;
+        var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        var mat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, mat, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+        var data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(obj)));
+        return { encrypted: true, format: 'TO_AES_V1', iter: iter, salt: u8ToBase64(salt), iv: u8ToBase64(iv), data: u8ToBase64(new Uint8Array(data)) };
+      }
+
+      function buildBackup() {
+        return {
+          type: 'ROADPARTNER_BACKUP', version: 1, savedAt: new Date().toISOString(), ui: uiSnapshot(), feedback: state.feedbackNotes || [],
+          base: { meta: state.meta, vocab: state.vocab, stores: state.stores, rpos: state.rpos, koos: state.koos, hq: state.hq, investments: state.investments }
+        };
+      }
+
+      async function saveBackupFile() {
+        var i1 = document.getElementById('inpBackupPass1'), i2 = document.getElementById('inpBackupPass2');
+        var err = document.getElementById('backupErr'), btn = document.getElementById('btnBackupSave');
+        var msg = i1.value.length < 12 ? 'Hasło musi mieć minimum 12 znaków.' : (i1.value !== i2.value ? 'Hasła nie są identyczne.' : '');
+        err.textContent = msg; err.classList.toggle('visible', !!msg);
+        if (msg) return;
+        btn.disabled = true;
+        try {
+          var env = await encryptJsonEnvelopeAes(buildBackup(), i1.value);
+          var url = URL.createObjectURL(new Blob([JSON.stringify(env)], { type: 'application/json' })), a = document.createElement('a');
+          a.href = url; a.download = 'RoadPartner_Kopia_' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+          i1.value = ''; i2.value = '';
+          showToast('Zapisano zaszyfrowaną kopię. Bez hasła nie da się jej otworzyć.', 'success');
+        } catch (e) {
+          err.textContent = 'Nie udało się zapisać kopii: ' + e.message; err.classList.add('visible');
+        } finally { btn.disabled = false; }
+      }
+
+      async function restoreBackup(data) {
+        var ui = data.ui && typeof data.ui === 'object' ? data.ui : {}, base = data.base || {};
+        var stores = (Array.isArray(base.stores) ? base.stores : []).filter(function (s) { return s && isValidCoord(s.lat, s.lon); });
+        var notes = (Array.isArray(data.feedback) ? data.feedback : []).filter(function (n) { return n && n.id; });
+        var ok = await showIosConfirm({
+          title: 'Wczytać kopię?',
+          message: 'Kopia z ' + new Date(data.savedAt).toLocaleString('pl-PL') + ': punkty ' + stores.length + ', trasa ' + (Array.isArray(ui.stops) ? ui.stops.length : 0) + ', notatki ' + notes.length +
+            '. Zastąpi bazę, trasę i ustawienia na tym urządzeniu. Notatki i historia wizyt zostaną połączone.',
+          okText: 'Wczytaj kopię'
+        });
+        if (!ok) return;
+        var cur = uiSnapshot(), log = Object.assign({}, state.visitLog || {});
+        Object.keys(cur).forEach(function (k) {
+          // tryb ścisły, motyw i mapa to wybór tego urządzenia
+          if (['uiVer', 'strictOffline', 'darkTheme', 'mapLayer', 'visitLog'].indexOf(k) < 0 && Object.prototype.hasOwnProperty.call(ui, k)) state[k] = ui[k];
+        });
+        ['stops', 'favoriteHotels'].forEach(function (k) { if (!Array.isArray(state[k])) state[k] = []; });
+        if (!state.hotels || typeof state.hotels !== 'object') state.hotels = {};
+        Object.keys(ui.visitLog || {}).forEach(function (id) { log[id] = Math.max(Number(log[id]) || 0, Number(ui.visitLog[id]) || 0); });
+        state.visitLog = log;
+        var byId = {};
+        (state.feedbackNotes || []).concat(notes).forEach(function (n) {
+          var o = byId[n.id];
+          if (!o || new Date(n.updatedAt || n.createdAt || 0) > new Date(o.updatedAt || o.createdAt || 0)) byId[n.id] = n;
+        });
+        state.feedbackNotes = Object.keys(byId).map(function (k) { return byId[k]; }).sort(function (a, b) { return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); });
+        if (stores.length) {
+          state.meta = base.meta || state.meta; state.vocab = Object.assign({}, DEFAULT_VOCAB, base.vocab || {}); state.stores = stores;
+          state.rpos = Array.isArray(base.rpos) ? base.rpos : []; state.koos = Array.isArray(base.koos) ? base.koos : [];
+          state.hq = base.hq || null; state.investments = Array.isArray(base.investments) ? base.investments : [];
+        }
+        rebuildStoreIndex(); state.dayGeoms = {}; state.hotelSuggestions = {};
+        var saved = (await saveBaseDatabase()) && (await saveFeedbackDb());
+        saveUiState();
+        if (!saved || localStorage.getItem('routepoint_ui_v1') !== JSON.stringify(uiSnapshot())) {
+          renderAll(); showToast('Przeglądarka nie zapisała całej kopii (brak miejsca?). Nie zamykaj aplikacji i nie kasuj pliku.', 'error'); return;
+        }
+        showToast('Kopia wczytana.', 'success');
+        setTimeout(function () { location.reload(); }, 700);
       }
 
       function validateStartSelection() {
@@ -2757,6 +2866,7 @@
       }
 
       function ingestProjectJson(data, sourceLabel) {
+        if (data && data.type === 'ROADPARTNER_BACKUP') { restoreBackup(data); return true; }
         if (!data || !Array.isArray(data.stores) || data.stores.length === 0) {
           showToast('Nieprawidłowy plik .json — brak listy punktów.', 'error');
           return false;
@@ -3055,7 +3165,7 @@
         }
       }
 
-      function solveTspOrder(stopObjs, startPt, closeLoop) {
+      function solveTspOrder(stopObjs, startPt, closeLoop, endPt) {
         var n = stopObjs.length;
         if (n <= 1) return stopObjs.slice();
         function costIdx(i, j) {
@@ -3066,7 +3176,8 @@
         function routeCost(ord) {
           var c = startPt ? costIdx(-1, ord[0]) : 0;
           for (var i = 0; i < ord.length - 1; i++) c += costIdx(ord[i], ord[i + 1]);
-          if (closeLoop && startPt) c += costIdx(ord[ord.length - 1], -1);
+          if (closeLoop && endPt) c += getLeg(stopObjs[ord[ord.length - 1]].store, endPt).min;
+          else if (closeLoop && startPt) c += costIdx(ord[ord.length - 1], -1);
           return c;
         }
         var bestOrd = null, bestC = 1e18, tries = Math.min(n, 8);
@@ -3112,9 +3223,9 @@
 
       /* Planer dni z codziennym wyjazdem ze startu (i powrotem, jeśli włączony).
          Od razu dzieli punkty na dni: najpierw limit godzin, potem mało dni i mało jazdy. */
-      function planDailyLoops(stopObjs, sp) {
+      function planDailyLoops(stopObjs, sp, daysLeft) {
         var n = stopObjs.length, H = n;
-        var fixedDays = state.daysMode === 'auto' ? 0 : Math.min(n, Math.max(1, parseInt(state.daysMode, 10) || 1));
+        var fixedDays = state.daysMode === 'auto' ? 0 : Math.min(n, Math.max(1, daysLeft || parseInt(state.daysMode, 10) || 1));
         if (fixedDays === 1 || n === 1) {
           var one = solveTspOrder(stopObjs, sp, state.returnToStart);
           one.forEach(function (o) { o.day = 1; });
@@ -3205,16 +3316,16 @@
         return out;
       }
 
-      function assignDaysToOrderedStops(orderedStops) {
+      function assignDaysToOrderedStops(orderedStops, from, daysLeft) {
         var n = orderedStops.length;
         if (n === 0) return;
-        var sp = getEffectiveStart();
+        var sp = getEffectiveStart(), first = from || sp;
         var maxMin = Math.max(240, (Number(state.maxDayHours) || 8) * 60);
         if (state.daysMode !== 'auto') {
-          var targetDays = Math.min(n, Math.max(1, parseInt(state.daysMode, 10) || 1));
+          var targetDays = Math.min(n, Math.max(1, daysLeft || parseInt(state.daysMode, 10) || 1));
           var weights = [], totW = 0;
           for (var i = 0; i < n; i++) {
-            var prevP = i === 0 ? sp : orderedStops[i - 1].store;
+            var prevP = i === 0 ? first : orderedStops[i - 1].store;
             var w = (prevP ? getLeg(prevP, orderedStops[i].store).min : 20) + (Number(orderedStops[i].visitMin) || state.defaultVisitMin);
             weights.push(w); totW += w;
           }
@@ -3225,7 +3336,7 @@
           }
           return;
         }
-        var curDay = 1, dayElapsed = 0, prevLoc = sp;
+        var curDay = 1, dayElapsed = 0, prevLoc = first;
         for (var k = 0; k < n; k++) {
           var stObj = orderedStops[k];
           var driveTo = prevLoc ? getLeg(prevLoc, stObj.store).min : 0;
@@ -3536,6 +3647,42 @@
         await selectHotelForNight(nightIdx, { name: q, lat: res.lat, lon: res.lon, address: res.label });
       }
 
+      /* Odwiedzone punkty zostają w swoich dniach. Jeśli ostatnia wizyta była dzisiaj, zostaje też reszta dzisiejszych punktów.
+         Pozostałe punkty planujemy od nowa na kolejne dni. */
+      function replanStops(stopObjs, sp) {
+        function plan(objs, from, daysLeft) {
+          if (!objs.length) return [];
+          if (!state.overnightTrips && sp) return planDailyLoops(objs, sp, daysLeft);
+          var o = solveTspOrder(objs, from || sp, state.returnToStart, sp);
+          assignDaysToOrderedStops(o, from, daysLeft);
+          return o;
+        }
+        var done = {}, doneDays = [];
+        stopObjs.forEach(function (o) {
+          var d = Math.max(1, parseInt(o.ref.day, 10) || 1);
+          o.day = d;
+          if (o.ref.visited) { if (!done[d]) { done[d] = []; doneDays.push(d); } done[d].push(o); }
+        });
+        if (!doneDays.length) return plan(stopObjs, null, 0);
+        doneDays.sort(function (a, b) { return a - b; });
+        var lastDay = doneDays[doneDays.length - 1], lastDone = done[lastDay][done[lastDay].length - 1].store;
+        var today = new Date().toDateString(), log = state.visitLog || {};
+        var inProgress = done[lastDay].some(function (o) { return log[o.ref.storeId] && new Date(log[o.ref.storeId]).toDateString() === today; });
+        var daysLeft = state.daysMode === 'auto' ? 0 : (parseInt(state.daysMode, 10) || 1) - doneDays.length;
+        var noDaysLeft = state.daysMode !== 'auto' && daysLeft < 1;
+        var open = stopObjs.filter(function (o) { return !o.ref.visited; });
+        var now = open.filter(function (o) { return noDaysLeft || (inProgress && o.day === lastDay); });
+        var later = open.filter(function (o) { return now.indexOf(o) < 0; });
+        now = solveTspOrder(now, lastDone, state.returnToStart, sp);
+        now.forEach(function (o) { o.day = lastDay; });
+        var from = state.overnightTrips ? (now.length ? now[now.length - 1].store : lastDone) : null;
+        later = plan(later, from, daysLeft);
+        later.forEach(function (o) { o.day += lastDay; });
+        var out = [];
+        doneDays.forEach(function (d) { out = out.concat(done[d]); });
+        return out.concat(now, later);
+      }
+
       async function optimizeRoute(useOsrmLive) {
         if (state.stops.length === 0) { showToast('Dodaj najpierw punkty do trasy.', 'warn'); return; }
         var btn = document.getElementById('btnOptimizeRoute');
@@ -3544,9 +3691,7 @@
         if (allowNet) await Promise.all([fetchOsrmMatrixForActivePoints(), fetchLiveWeatherForRoute(false)]);
         var sp = getEffectiveStart();
         var stopObjs = state.stops.map(function (st) { return { ref: st, store: storeById[st.storeId], visitMin: st.visitMin }; }).filter(function (x) { return !!x.store; });
-        var dailyLoops = !state.overnightTrips && !!sp && stopObjs.length > 0, ordered;
-        if (dailyLoops) ordered = planDailyLoops(stopObjs, sp);
-        else { ordered = solveTspOrder(stopObjs, sp, state.returnToStart); assignDaysToOrderedStops(ordered); }
+        var ordered = replanStops(stopObjs, sp);
         state.stops = ordered.map(function (o) { o.ref.day = o.day || o.ref.day || 1; return o.ref; });
         var plan = computeSchedulePlan();
         if (allowNet) await fetchOsrmDayGeometries(plan);
@@ -5213,6 +5358,8 @@
 
         document.getElementById('btnExportCsvTab').onclick = exportFeedbackCsv;
         document.getElementById('btnExportCsvSettings').onclick = exportFeedbackCsv;
+        document.getElementById('btnBackupSave').onclick = saveBackupFile;
+        document.getElementById('btnBackupLoad').onclick = function () { document.getElementById('fileJsonInput').click(); };
 
         // Feedback Modal Events
         document.querySelectorAll('#fbSentimentGrid .sent-btn').forEach(function (b) {
