@@ -1,5 +1,5 @@
 {
-  "version": "9.15.0",
+  "version": "9.16.0",
   "date": "2026-12-21",
-  "notes": "• Ten sam szacunek czasu jazdy co w RoadPartnerze.\n• Hasło do pliku: minimum 12 znaków.\n• Prośba do przeglądarki o trwałe przechowywanie danych."
+  "notes": "• Podgląd mobilny jest teraz szyfrowany i otwierany hasłem.\n• Naprawiony błąd, przez który podgląd mobilny pokazywał 0 punktów."
 }
