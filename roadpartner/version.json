@@ -1,0 +1,6 @@
+{
+  "app": "RoadPartner",
+  "version": "1.9.0",
+  "date": "2027-01-02",
+  "notes": "• Własne nazwy po wgraniu bazy działają w całej aplikacji.\n• Czyszczenie bazy usuwa też własne nazwy, nazwę projektu i zapisany link.\n• Otwiera nowe i starsze pliki z TerenOptimy."
+}

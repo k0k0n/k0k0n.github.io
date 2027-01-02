@@ -1,0 +1,5 @@
+{
+  "version": "9.19.0",
+  "date": "2027-01-02",
+  "notes": "• Własne nazwy działają też w eksporcie Excel, wydruku i podglądzie mobilnym.\n• Nowy projekt i czyszczenie pamięci usuwają wszystko: dane, własne nazwy i siedzibę.\n• Starsze pliki .json nadal się otwierają. Zaktualizuj też RoadPartnera, aby czytał nowe pliki."
+}
